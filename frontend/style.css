@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: white;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+}
+
+.slideshow-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    object-fit: cover; 
+}
+
+.text-overlay {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 500px;
+	background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	padding-bottom: 120px;
+	box-sizing: border-box;
+	z-index: 5;
+	text-align: center;
+	pointer-events: none;
+}
+
+#slide-title {
+	margin: 0 0 10px 0;
+	font-size: 28px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+#slide-desc {
+	margin: 0;
+	font-size: 18px;
+	max-width: 80%;
+	text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.controls {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%); 
+    z-index: 10; 
+    display: flex;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    cursor: pointer;
+    background-color: #FECB00; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #002395; 
+}
