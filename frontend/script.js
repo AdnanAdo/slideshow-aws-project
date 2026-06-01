@@ -19,22 +19,18 @@ async function fetchImages() {
 function initSlideshow() {
     const container = document.querySelector('.slideshow-container');
     
-    // Obriši sve stare slike sa ekrana (sprječava duplanje pri refreshu)
     document.querySelectorAll('.slide').forEach(e => e.remove());
     
-    // Kreiramo slike iz baze i ubacujemo ih u kontejner
     images.forEach((img, index) => {
         const imgElement = document.createElement('img');
         imgElement.src = img.url;
         imgElement.alt = img.title;
         imgElement.classList.add('slide');
         
-        // Prva slika dobija klasu 'active' da se odmah prikaže
         if (index === 0) {
             imgElement.classList.add('active');
         }
         
-        // Ubacujemo na početak kontejnera (iza kontrola i teksta)
         container.prepend(imgElement);
     });
     
@@ -60,7 +56,6 @@ function showSlide(index) {
     const slides = document.querySelectorAll('.slide');
     if (slides.length === 0) return;
     
-    // Kruženje indeksa ako odemo van granica niza
     if (index >= images.length) {
         currentIndex = 0;
     } else if (index < 0) {
@@ -69,17 +64,13 @@ function showSlide(index) {
         currentIndex = index;
     }
 
-    // Sakrij sve slike micanjem 'active' klase
     slides.forEach(slide => slide.classList.remove('active'));
     
-    // Pošto JS radi 'prepend', slike u DOM-u stoje obrnutim redoslijedom od niza.
-    // Zato pronalazimo tačan element računajući unazad sa kraja.
     const targetIndex = slides.length - 1 - currentIndex;
     if (slides[targetIndex]) {
         slides[targetIndex].classList.add('active');
     }
     
-    // Ažuriraj naslov i opis za trenutni indeks
     updateText(currentIndex);
 }
 
@@ -91,11 +82,9 @@ function prevSlide() {
     showSlide(currentIndex - 1);
 }
 
-// Ovdje vežemo klikove na dugmad
 document.getElementById('nextBtn').addEventListener('click', nextSlide);
 document.getElementById('prevBtn').addEventListener('click', prevSlide);
 
-// --- LOGIKA ZA FORMU ZA DODAVANJE ---
 const uploadForm = document.getElementById('uploadForm');
 if (uploadForm) {
     uploadForm.addEventListener('submit', async (e) => {
@@ -117,7 +106,7 @@ if (uploadForm) {
             if (response.ok) {
                 if (statusElement) statusElement.textContent = "Grad uspješno dodan lokalno!";
                 uploadForm.reset();
-                fetchImages(); // Osvježava slideshow sa novom slikom na kraju
+                fetchImages(); 
             } else {
                 const err = await response.json();
                 if (statusElement) statusElement.textContent = "Greška: " + (err.error || 'Neuspješan upload');
@@ -129,5 +118,4 @@ if (uploadForm) {
     });
 }
 
-// Pokreni povlačenje čim se učita stranica
 fetchImages();

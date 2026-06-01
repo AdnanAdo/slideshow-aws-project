@@ -8,7 +8,7 @@ import boto3
 app = Flask(__name__)
 CORS(app)
 
-S3_BUCKET = os.environ.get('AWS_S3_BUCKET_NAME')
+S3_BUCKET = os.environ.get('S3_BUCKET_NAME')
 AWS_REGION = os.environ.get('AWS_REGION', 'us-east-1')
 
 s3_client = boto3.client(
@@ -28,6 +28,25 @@ def get_db_connection():
     )
     return conn
 
+def init_db():
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS images (
+                id SERIAL PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                description TEXT NOT NULL,
+                image_url VARCHAR(255) NOT NULL
+            );
+        """)
+        conn.commit()
+        cur.close()
+        conn.close()
+        print("Tabela 'images' je uspješno provjerena/kreirana!")
+    except Exception as e:
+        print(f"Greška pri kreiranju tabele: {e}")
+
 @app.route('/api/images', methods=['GET'])
 def get_images():
     try:
@@ -46,11 +65,9 @@ def get_images():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# --- NOVA RUTA ZA UPLOAD SLIKE I TEKSTA ---
 @app.route('/api/upload', methods=['POST'])
 def upload_image():
     try:
-        # 1. Provjera da li su stigli svi podaci
         if 'image' not in request.files:
             return jsonify({'error': 'Nije poslana slika'}), 400
             
@@ -61,7 +78,6 @@ def upload_image():
         if file.filename == '' or not title or not description:
             return jsonify({'error': 'Nedostaju podaci (slika, naslov ili opis)'}), 400
 
-        # 2. Upload slike na S3 Bucket
         filename = secure_filename(file.filename)
         s3_client.upload_fileobj(
             file,
@@ -70,10 +86,8 @@ def upload_image():
             ExtraArgs={'ContentType': file.content_type}
         )
         
-        # 3. Generisanje URL-a od slike
         image_url = f"https://{S3_BUCKET}.s3.{AWS_REGION}.amazonaws.com/{filename}"
 
-        # 4. Spašavanje podataka u PostgreSQL bazu
         conn = get_db_connection()
         cur = conn.cursor()
         cur.execute(
@@ -90,4 +104,5 @@ def upload_image():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
+    init_db()
     app.run(host='0.0.0.0', port=5000, debug=True)
