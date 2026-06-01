@@ -1,85 +1,128 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #000;
-    color: white;
+    background-color: #f4f4f9;
+    text-align: center;
+    padding: 20px;
     margin: 0;
-    padding: 0;
-    overflow: hidden; 
 }
 
+/* KONTENJER ZA SLIDESHOW */
 .slideshow-container {
-    width: 100vw;
-    height: 100vh;
+    max-width: 800px;
+    height: 500px; /* Fiksna visina slideshow-a */
     position: relative;
+    margin: 0 auto 40px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    background-color: #000; /* Crna pozadina dok se slike učitavaju */
 }
 
+/* SVE SLIKE U SLIDESHOW-U */
 .slide {
-    width: 100%;
-    height: 100%;
     position: absolute;
     top: 0;
     left: 0;
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    object-fit: cover; 
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Sakrij sve slike po defaultu */
+    transition: opacity 0.5s ease-in-out; /* Lijep prelaz između slika */
+    z-index: 1;
 }
 
-.text-overlay {
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	width: 100%;
-	height: 500px;
-	background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	align-items: center;
-	padding-bottom: 120px;
-	box-sizing: border-box;
-	z-index: 5;
-	text-align: center;
-	pointer-events: none;
-}
-
-#slide-title {
-	margin: 0 0 10px 0;
-	font-size: 28px;
-	text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-}
-
-#slide-desc {
-	margin: 0;
-	font-size: 18px;
-	max-width: 80%;
-	text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-}
-
+/* SAMO AKTIVNA SLIKA SE VIDI */
 .slide.active {
     opacity: 1;
+    z-index: 2;
 }
 
+/* TEKST PREKO SLIKE */
+.text-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Poluprozirna pozadina */
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: left;
+    z-index: 10; /* Tekst mora biti iznad slika */
+}
+
+.text-overlay h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+}
+
+.text-overlay p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* DUGMAD NAPRIJED / NAZAD */
 .controls {
     position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%); 
-    z-index: 10; 
+    top: 50%;
+    width: 100%;
     display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 15px;
+    box-sizing: border-box;
+    z-index: 15; /* Dugmad moraju biti na samom vrhu */
 }
 
-button {
-    padding: 10px 20px;
-    margin: 0 10px;
-    cursor: pointer;
-    background-color: #FECB00; 
+.controls button {
+    background-color: rgba(0, 123, 255, 0.8);
     color: white;
     border: none;
+    padding: 12px 20px;
+    cursor: pointer;
     border-radius: 5px;
-    font-size: 16px;
-    transition: background-color 0.3s;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s;
 }
 
-button:hover {
-    background-color: #002395; 
+.controls button:hover {
+    background-color: rgba(0, 86, 179, 1);
+}
+
+/* FORMA ZA DODAVANJE GRADA */
+.upload-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.upload-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"], textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    padding: 5px 0;
 }

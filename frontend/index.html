@@ -8,16 +8,30 @@
 </head>
 <body>
     <div class="slideshow-container">
-		<div class="text-overlay">
-			<h2 id="slide-title"></h2>
-			<p id="slide-desc"></p>
-		</div>
+        <img id="slide-img" src="" alt="Slideshow slika">
+        
+        <div class="text-overlay">
+            <h2 id="slide-title"></h2>
+            <p id="slide-desc"></p>
+        </div>
     
-		<div class="controls">
-			<button id="prevBtn">Prethodna</button>
-			<button id="nextBtn">Sljedeća</button>
-		</div>
-	</div>
+        <div class="controls">
+            <button id="prevBtn">Prethodna</button>
+            <button id="nextBtn">Sljedeća</button>
+        </div>
+    </div>
+
+    <div class="upload-container">
+        <h3>Dodaj novi grad u Slideshow</h3>
+        <form id="uploadForm">
+            <input type="text" id="titleInput" placeholder="Naziv grada (npr. Zenica)" required>
+            <textarea id="descInput" placeholder="Unesite kratak opis..." rows="3" required></textarea>
+            <input type="file" id="imageInput" accept="image/*" required>
+            <button type="submit">Dodaj grad</button>
+        </form>
+        <p id="upload-status"></p>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
