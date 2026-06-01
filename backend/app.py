@@ -8,8 +8,8 @@ import boto3
 app = Flask(__name__)
 CORS(app)
 
-S3_BUCKET = os.environ.get('AWS_S3_BUCKET')
-AWS_REGION = os.environ.get('AWS_REGION', 'us-west-2')
+S3_BUCKET = os.environ.get('AWS_S3_BUCKET_NAME')
+AWS_REGION = os.environ.get('AWS_REGION', 'us-east-1')
 
 s3_client = boto3.client(
     's3',
